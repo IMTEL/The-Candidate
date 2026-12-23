@@ -1,6 +1,6 @@
 {
   "name": "no.ntnu.iplvr.ai.tools",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "displayName": "IPLVR AI Tools",
   "description": "Tools in cooperation of IPLVR to customize and setup LLM and TTS calls",
   "unity": "2021.3",
