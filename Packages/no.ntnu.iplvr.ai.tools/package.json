@@ -8,7 +8,7 @@
     "name": "Mathias J. Kirkeby"
   },
   "dependencies": {
-    "com.annulusgames.alchemy": "https://github.com/annulusgames/Alchemy.git?path=/Alchemy/Assets/Alchemy",
+    "com.annulusgames.alchemy": "2.1.0",
     "com.unity.ai.inference": "2.6.1"
   }
 }

@@ -117,7 +117,7 @@ public class RAGDOLLService : ILLMService
 
     public async Task SetURL(string url)
     {
-        this.url = url.EndsWith("/") ? url[..url.Length] : url;
+        this.url = url.TrimEnd('/');
         await RefreshModels();
         UpdateModelOption();
     }
@@ -129,7 +129,7 @@ public class RAGDOLLService : ILLMService
     public async Task RefreshModels()
     {
         Models.Clear();
-        UnityWebRequest request = CreateRequest("/agent-info-by-accesskey");
+        UnityWebRequest request = CreateRequest("/agents/agent-info-by-accesskey");
         await request.SendWebRequest();
         if (request.result != UnityWebRequest.Result.Success)
         {
@@ -149,11 +149,11 @@ public class RAGDOLLService : ILLMService
 
     private UnityWebRequest CreateRequest(string path)
     {
-        UnityWebRequest request = new(url + "/backend" + path)
+        UnityWebRequest request = new(url + path)
         {
             downloadHandler = new DownloadHandlerBuffer(),
         };
-        request.SetRequestHeader("access-key", $"{System.Environment.GetEnvironmentVariable(apiKey) ?? apiKey}");
+        request.SetRequestHeader("access-key", $"{Environment.GetEnvironmentVariable(apiKey) ?? apiKey}");
         request.SetRequestHeader("Content-Type", "application/json");
         return request;
     }
