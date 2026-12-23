@@ -2,17 +2,19 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 /// <summary>
 /// A set of options. Used to contain multiple different options and save their state
 /// </summary>
 [Serializable]
+[MovedFrom(false, sourceAssembly: "Assembly-CSharp")]
 public class OptionSet
 {
 
     [SerializeReference]
     private List<OptionBase> optionBases = new();
 
-    public OptionSet(){}
+    public OptionSet() { }
 
     public enum MergeMode
     {
@@ -34,7 +36,7 @@ public class OptionSet
 
     public OptionSet(IEnumerable<OptionBase> options)
     {
-        if(options == null)
+        if (options == null)
         {
             throw new ArgumentException("Options can't be null");
         }
@@ -44,7 +46,7 @@ public class OptionSet
         }
     }
 
-    public OptionSet(OptionSet optionSet) : this(optionSet.GetOptions()) {}
+    public OptionSet(OptionSet optionSet) : this(optionSet.GetOptions()) { }
 
     /// <summary>
     /// Gets the options within the set
@@ -79,7 +81,7 @@ public class OptionSet
     public OptionSet Merge(OptionSet optionSet, MergeMode merge = MergeMode.LeftMerge)
     {
         OptionSet merged = MergeMode.Intersect != merge ? new(this) : new();
-        if(optionSet == null) return merged;
+        if (optionSet == null) return merged;
         foreach (OptionBase item in optionSet.optionBases)
         {
             if (ContainsOption(item, out OptionBase replicate))
@@ -87,7 +89,8 @@ public class OptionSet
                 if (merged.ContainsOption(item, out OptionBase value))
                 {
                     value.TrySetValue(item.GetObjectValue());
-                } else 
+                }
+                else
                 {
                     merged.AddOption(replicate.Clone());
                 }
@@ -116,9 +119,9 @@ public class OptionSet
     /// <returns>True or false depending if it is in the set</returns>
     public bool ContainsOption<T>(T option) where T : OptionBase
     {
-        return ContainsOption(option, out _); 
+        return ContainsOption(option, out _);
     }
-    
+
     /// <summary>
     /// Checks if set contains the option.
     /// </summary>
@@ -128,11 +131,11 @@ public class OptionSet
     public bool ContainsOption<T>(T option, out T replicate) where T : OptionBase
     {
         replicate = null;
-        if(optionBases.Contains(option))
+        if (optionBases.Contains(option))
         {
             replicate = optionBases.First(value => value.Equals(option)) as T;
         }
         return replicate != null;
-    } 
-    
+    }
+
 }

@@ -31,7 +31,6 @@ public class RAGDOLLService : ILLMService
     [HideInInspector]
     private PickOption<RagAgent> OptionModel = new("Agents", new List<OptionEntry<RagAgent>>() { new(new("", ""), "No models :(") });
 
-
     /// <summary>
     /// The url that should be sent to
     /// </summary>
@@ -70,7 +69,7 @@ public class RAGDOLLService : ILLMService
         OptionEntry<RagAgent> agentChoice = (OptionEntry<RagAgent>)value.GetObjectValue();
         try
         {
-            RAGDOLLPacket requestBody = new(System.Environment.GetEnvironmentVariable(apiKey) ?? apiKey, agentChoice.GetValue().id, dialogs, agentChoice.GetValue().name);
+            RAGDOLLPacket requestBody = new(Environment.GetEnvironmentVariable(apiKey) ?? apiKey, agentChoice.GetValue().id, dialogs, agentChoice.GetValue().name);
             UnityWebRequest request = CreateRequest("/api/chat/ask");
             request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(JObject.FromObject(requestBody).ToString()));
             request.downloadHandler = new DownloadHandlerBuffer();
@@ -161,7 +160,7 @@ public class RAGDOLLService : ILLMService
 
     private void UpdateModelOption()
     {
-        OptionModel = new("Model", Models);
+        OptionModel = new("Agents", Models);
     }
 
     [Serializable]

@@ -1,39 +1,45 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Xml.Schema;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
 [Serializable]
-public abstract class PickOption : OptionBase{
+public abstract class PickOption : OptionBase
+{
     protected PickOption(string name) : base(name)
-    {}
+    { }
 
-    public abstract string  GetCurrentname();
+    public abstract string GetCurrentname();
     public abstract IEnumerable<object> GetOptionsObjects(); // all option values as objects
     public abstract IEnumerable<string> GetOptionDisplayNames(); // display labels for each option
 }
 
 [Serializable]
+[MovedFrom(false, sourceAssembly: "Assembly-CSharp")]
+
 public class PickOption<T> : PickOption
 {
     [SerializeReference] private OptionEntry<T> value;
     [SerializeReference] private List<OptionEntry<T>> options;
 
-    public PickOption(string name,  IEnumerable<OptionEntry<T>> values, OptionEntry<T> defaultValue = null) : base(name) {
-        if(values == null || values.Count() == 0)
+    public PickOption(string name, IEnumerable<OptionEntry<T>> values, OptionEntry<T> defaultValue = null) : base(name)
+    {
+        if (values == null || values.Count() == 0)
         {
-            values = new List<OptionEntry<T>>(){}; 
+            values = new List<OptionEntry<T>>() { };
         }
         options = new(values);
-        defaultValue ??= values.FirstOrDefault();
-        SetValue(defaultValue);
+        if (defaultValue == null || !TrySetValue(defaultValue))
+            SetValue(options[0]);
     }
 
-    public PickOption(string name,  IEnumerable<(T, string)> values, object defualtValue = null) : base(name) {
-        if(values == null || values.Count() == 0)
+    public PickOption(string name, IEnumerable<(T, string)> values, object defaultValue = null) : base(name)
+    {
+        if (values == null || values.Count() == 0)
         {
-            throw new ArgumentException("The values has to be a list of options with 1 or more options");    
+            throw new ArgumentException("The values has to be a list of options with 1 or more options");
         }
         options = new();
         foreach ((T, string) item in values)
@@ -41,8 +47,8 @@ public class PickOption<T> : PickOption
             OptionEntry<T> optionEntry = new(item.Item1, item.Item2);
             options.Add(optionEntry);
         }
-        defualtValue ??= values.FirstOrDefault();
-        TrySetValue(defualtValue);
+        if (defaultValue == null || !TrySetValue(defaultValue))
+            SetValue(options[0]);
     }
 
     public OptionEntry<T> GetOption()
@@ -50,11 +56,13 @@ public class PickOption<T> : PickOption
         return value;
     }
 
-    public T GetCurrentValue(){
+    public T GetCurrentValue()
+    {
         return value.GetValue();
     }
 
-    public override string GetCurrentname(){
+    public override string GetCurrentname()
+    {
         return value.GetDisplayName();
     }
 
@@ -65,7 +73,7 @@ public class PickOption<T> : PickOption
 
     public bool SetValue(OptionEntry<T> value)
     {
-        if(value == null || !options.Contains(value))
+        if (value == null || !options.Contains(value))
         {
             return false;
         }
@@ -95,9 +103,12 @@ public class PickOption<T> : PickOption
 
     public override bool TrySetValue(object value)
     {
-        if(value is OptionEntry<T> optionEntry){
+        if (value is OptionEntry<T> optionEntry)
+        {
             return SetValue(optionEntry);
-        } else if (value is T typevalue){
+        }
+        else if (value is T typevalue)
+        {
             OptionEntry<T> foundOption = options.Find(option => option.GetValue().Equals(typevalue));
             if (foundOption != null) return SetValue(foundOption);
         }
@@ -120,7 +131,7 @@ public class PickOption<T> : PickOption
         return options.All(option => casted.GetOptions().Contains(option)) && GetHashCode().Equals(casted.GetHashCode())
             && base.Equals(casted);
     }
-    
+
     // override object.GetHashCode
     public override int GetHashCode()
     {
@@ -129,7 +140,7 @@ public class PickOption<T> : PickOption
         {
             hash = hash * 23 + option.GetHashCode();
         }
-        return hash+base.GetHashCode();
+        return hash + base.GetHashCode();
     }
 
     public bool SetValueObject(object value)
@@ -144,37 +155,42 @@ public class PickOption<T> : PickOption
 }
 
 [Serializable]
-public class OptionEntry<T> {
-    [SerializeReference] private object value;
+[MovedFrom(false, sourceAssembly: "Assembly-CSharp")]
+
+public class OptionEntry<T>
+{
+    [SerializeReference] private T value;
     [SerializeField] private string displayName;
 
 
     public OptionEntry(T value, string name)
     {
-        if(name == null || name == "")
+        if (name == null || name == "")
         {
             throw new ArgumentException("Name can't be null or blank");
         }
         this.value = value;
-        this.displayName = name; 
+        this.displayName = name;
     }
 
     public OptionEntry(T value)
-    {    
+    {
         this.value = value;
-        this.displayName = value != null ? value.ToString() : "None"; 
+        this.displayName = value != null ? value.ToString() : "None";
     }
 
-    public T GetValue(){
-        return (T)value ;
+    public T GetValue()
+    {
+        return value;
     }
 
-    public string GetDisplayName(){
+    public string GetDisplayName()
+    {
         return displayName;
     }
 
     public override bool Equals(object obj)
-    {   
+    {
         if (obj == null || value == null || GetType() != obj.GetType())
         {
             return false;
@@ -182,7 +198,7 @@ public class OptionEntry<T> {
         OptionEntry<T> casted = (OptionEntry<T>)obj;
         return value.Equals(casted.GetValue()) && displayName.Equals(casted.GetDisplayName());
     }
-    
+
     // override object.GetHashCode
     public override int GetHashCode()
     {

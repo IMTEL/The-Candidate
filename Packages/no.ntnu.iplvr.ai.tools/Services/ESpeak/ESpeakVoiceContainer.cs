@@ -1,8 +1,10 @@
 using System;
 using Unity.InferenceEngine;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
 [Serializable]
+[MovedFrom(false, sourceAssembly: "Assembly-CSharp")]
 public class ESpeakVoiceContainer
 {
     [SerializeField] private string name;
@@ -12,10 +14,10 @@ public class ESpeakVoiceContainer
     [SerializeField] private TextAsset jsonFile;
 
     [SerializeField] private ModelAsset modelAsset;
-    public ESpeakVoiceContainer(){}
-    public ESpeakVoiceContainer(TextAsset jsonFile, ModelAsset modelAsset): this(jsonFile, modelAsset, jsonFile.name)
+    public ESpeakVoiceContainer() { }
+    public ESpeakVoiceContainer(TextAsset jsonFile, ModelAsset modelAsset) : this(jsonFile, modelAsset, jsonFile.name)
     {
-        
+
     }
     public ESpeakVoiceContainer(TextAsset jsonFile, ModelAsset modelAsset, string name)
     {

@@ -38,7 +38,7 @@ public class PiperManager : ITTService
     private static PiperManager instance;
 
     private static readonly FloatBoundOption CommaDelay = new("CommaDelay", Minvalue: 0, MaxValue: 3);
-                
+
     private static readonly FloatBoundOption PeriodDelay = new("PeriodDelay", Minvalue: 0, MaxValue: 3);
     private static readonly FloatBoundOption QuestionExclamationDelay = new("QuestionExclamationDelay", Minvalue: 0, MaxValue: 3);
 
@@ -165,17 +165,17 @@ public class PiperManager : ITTService
                     case ",":
                     case ";":
                     case ":":
-                        if(TempCommaDelay.GetValue() > 0)
-                        yield return AudioClip.Create("Silence1", (int)Math.Round(tokenizer.SampleRate * TempCommaDelay.GetValue(), MidpointRounding.AwayFromZero), 1, tokenizer.SampleRate, false);
+                        if (TempCommaDelay.GetValue() > 0)
+                            yield return AudioClip.Create("Silence1", (int)Math.Round(tokenizer.SampleRate * TempCommaDelay.GetValue(), MidpointRounding.AwayFromZero), 1, tokenizer.SampleRate, false);
                         break;
                     case ".":
-                        if(TempPeriodDelay.GetValue() > 0)
-                        yield return AudioClip.Create("Silence2", (int)Math.Round(tokenizer.SampleRate * TempPeriodDelay.GetValue(), MidpointRounding.AwayFromZero), 1, tokenizer.SampleRate, false);
+                        if (TempPeriodDelay.GetValue() > 0)
+                            yield return AudioClip.Create("Silence2", (int)Math.Round(tokenizer.SampleRate * TempPeriodDelay.GetValue(), MidpointRounding.AwayFromZero), 1, tokenizer.SampleRate, false);
                         break;
                     case "?":
                     case "!":
-                        if(TempQuestionDelay.GetValue() > 0)
-                        yield return AudioClip.Create("Silence3", (int)Math.Round(tokenizer.SampleRate * TempQuestionDelay.GetValue(), MidpointRounding.AwayFromZero), 1, tokenizer.SampleRate, false);
+                        if (TempQuestionDelay.GetValue() > 0)
+                            yield return AudioClip.Create("Silence3", (int)Math.Round(tokenizer.SampleRate * TempQuestionDelay.GetValue(), MidpointRounding.AwayFromZero), 1, tokenizer.SampleRate, false);
                         break;
                 }
             }
@@ -344,7 +344,7 @@ public class PiperManager : ITTService
         set.AddOption(CommaDelay);
         set.AddOption(PeriodDelay);
         set.AddOption(QuestionExclamationDelay);
-        return set;    
+        return set;
     }
 
 
