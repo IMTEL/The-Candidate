@@ -427,6 +427,15 @@
       "dependencies": {},
       "hash": "529a628a915a97799e89e061af9cb7c71407124d"
     },
+    "no.ntnu.iplvr.ai.tools": {
+      "version": "file:no.ntnu.iplvr.ai.tools",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.annulusgames.alchemy": "2.1.0",
+        "com.unity.ai.inference": "2.6.1"
+      }
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,

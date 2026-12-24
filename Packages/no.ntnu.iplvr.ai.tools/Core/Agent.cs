@@ -40,7 +40,7 @@ public class Agent
     LLMToolRegistry lLMToolRegistry;
 
 
-    public Agent() : this(""){}
+    public Agent() : this("") { }
     public Agent(string name)
     {
         this.name = name;
@@ -72,6 +72,7 @@ public class Agent
     {
         provider = LLMServiceProvider;
         options = CombineOptions && LLMServiceProvider != null ? LLMServiceProvider.GetLLMOptions().Merge(LLMOverrides) : LLMOverrides;
+        options ??= new OptionSet();
         return LLMServiceProvider != null;
     }
 
@@ -86,6 +87,7 @@ public class Agent
     {
         provider = TTServiceProvider;
         options = CombineOptions && TTServiceProvider != null ? TTServiceProvider.GetTTSOptions().Merge(TTSOverrides) : TTSOverrides;
+        options ??= new OptionSet();
         return TTServiceProvider != null;
     }
 

@@ -4,12 +4,12 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Services/Elevenlabs")]
 public class ElevenLabsProvider : TTSServiceProvider
 {
-    #if UNITY_EDITOR
-    
+#if UNITY_EDITOR
+
     [ShowInInspector]
     public string APIKey { get { return instance.GetAPIKey(); } set { _ = ChangeAndWrite(instance.SetAPIKey(value)); } }
-    
-    #endif
+
+#endif
 
     [SerializeField]
     private ElevenLabsService instance = new();

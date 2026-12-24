@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -31,7 +32,6 @@ public class RAGDOLLService : ILLMService
     [HideInInspector]
     private PickOption<RagAgent> OptionModel = new("Agents", new List<OptionEntry<RagAgent>>() { new(new("", ""), "No models :(") });
 
-
     /// <summary>
     /// The url that should be sent to
     /// </summary>
@@ -40,6 +40,7 @@ public class RAGDOLLService : ILLMService
     private string url;
 
     [SerializeField]
+    [HideInInspector]
     private string apiKey;
 
     public RAGDOLLService() : this("")
@@ -70,7 +71,7 @@ public class RAGDOLLService : ILLMService
         OptionEntry<RagAgent> agentChoice = (OptionEntry<RagAgent>)value.GetObjectValue();
         try
         {
-            RAGDOLLPacket requestBody = new(System.Environment.GetEnvironmentVariable(apiKey) ?? apiKey, agentChoice.GetValue().id, dialogs, agentChoice.GetValue().name);
+            RAGDOLLPacket requestBody = new(Environment.GetEnvironmentVariable(apiKey) ?? apiKey, agentChoice.GetValue().id, dialogs, agentChoice.GetValue().name);
             UnityWebRequest request = CreateRequest("/api/chat/ask");
             request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(JObject.FromObject(requestBody).ToString()));
             request.downloadHandler = new DownloadHandlerBuffer();
@@ -118,7 +119,7 @@ public class RAGDOLLService : ILLMService
 
     public async Task SetURL(string url)
     {
-        this.url = url.EndsWith("/") ? url[..url.Length] : url;
+        this.url = url.TrimEnd('/');
         await RefreshModels();
         UpdateModelOption();
     }
@@ -130,38 +131,46 @@ public class RAGDOLLService : ILLMService
     public async Task RefreshModels()
     {
         Models.Clear();
-        UnityWebRequest request = CreateRequest("/agent-info-by-accesskey");
+        UnityWebRequest request = CreateRequest("/agents");
         await request.SendWebRequest();
         if (request.result != UnityWebRequest.Result.Success)
         {
-            Debug.LogWarning("API key or the service is not accessible");
+            Debug.LogWarning("API key or the service is not accessible: " + request.error);
             Models = new() { new(new("", ""), "No Models :(") };
             return;
         }
-        JObject json = JObject.Parse(DownloadHandlerBuffer.GetContent(request));
-        JToken roles = json["roles"];
-        string id = json["agent_id"].ToString();
-        foreach (JToken role in roles)
+        try
         {
-            string name = role["name"].ToString();
-            Models.Add(new(new(id, name), name));
+            JToken json = JArray.Parse(DownloadHandlerBuffer.GetContent(request))[0];
+            JToken roles = json["roles"];
+            string id = json["agent_id"].ToString();
+            foreach (JToken role in roles)
+            {
+                string name = role["name"].ToString();
+                Models.Add(new(new(id, name), name));
+            }
         }
+        catch (JsonReaderException e)
+        {
+            Debug.LogError("Content not JSON parsable: " + e.Message);
+        }
+
     }
 
     private UnityWebRequest CreateRequest(string path)
     {
-        UnityWebRequest request = new(url + "/backend" + path)
+        UnityWebRequest request = new(url + path)
         {
             downloadHandler = new DownloadHandlerBuffer(),
         };
-        request.SetRequestHeader("access-key", $"{System.Environment.GetEnvironmentVariable(apiKey) ?? apiKey}");
+        request.SetRequestHeader("Authorization", $"Bearer {Environment.GetEnvironmentVariable(apiKey) ?? apiKey}");
         request.SetRequestHeader("Content-Type", "application/json");
         return request;
     }
 
     private void UpdateModelOption()
     {
-        OptionModel = new("Model", Models);
+        OptionModel = new("Agents", Models);
     }
 
     [Serializable]
