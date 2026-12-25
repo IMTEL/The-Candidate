@@ -15,61 +15,61 @@ MonoBehaviour:
   service:
     Models:
     - value:
-        rid: 5696154661319082078
+        rid: 1908282173691789312
       displayName: Coordinator
     - value:
-        rid: 5696154661319082079
+        rid: 1908282173691789313
       displayName: Actor
     - value:
-        rid: 5696154661319082080
+        rid: 1908282173691789314
       displayName: AD-Summary
     OptionModel:
-      rid: 5696154661319082081
-    url: https://iplvr.it.ntnu.no
+      rid: 1908282173691789315
+    url: https://iplvr.it.ntnu.no/backend
     apiKey: RAGDOLL
   references:
     version: 2
     RefIds:
-    - rid: 5696154661319082078
-      type: {class: RAGDOLLService/RagAgent, ns: , asm: Assembly-CSharp}
+    - rid: 1908282173691789312
+      type: {class: RAGDOLLService/RagAgent, ns: , asm: Assembly}
       data:
         id: 6a997572550ef6deab1c149d
         name: Coordinator
-    - rid: 5696154661319082079
-      type: {class: RAGDOLLService/RagAgent, ns: , asm: Assembly-CSharp}
+    - rid: 1908282173691789313
+      type: {class: RAGDOLLService/RagAgent, ns: , asm: Assembly}
       data:
         id: 6a997572550ef6deab1c149d
         name: Actor
-    - rid: 5696154661319082080
-      type: {class: RAGDOLLService/RagAgent, ns: , asm: Assembly-CSharp}
+    - rid: 1908282173691789314
+      type: {class: RAGDOLLService/RagAgent, ns: , asm: Assembly}
       data:
         id: 6a997572550ef6deab1c149d
         name: AD-Summary
-    - rid: 5696154661319082081
-      type: {class: 'PickOption`1[[RAGDOLLService/RagAgent, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
+    - rid: 1908282173691789315
+      type: {class: 'PickOption`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
       data:
-        name: Model
+        name: Agents
         value:
-          rid: 5696154661319082082
+          rid: 1908282173691789316
         options:
-        - rid: 5696154661319082082
-        - rid: 5696154661319082083
-        - rid: 5696154661319082084
-    - rid: 5696154661319082082
-      type: {class: 'OptionEntry`1[[RAGDOLLService/RagAgent, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
+        - rid: 1908282173691789316
+        - rid: 1908282173691789317
+        - rid: 1908282173691789318
+    - rid: 1908282173691789316
+      type: {class: 'OptionEntry`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
       data:
         value:
-          rid: 5696154661319082078
+          rid: 1908282173691789312
         displayName: Coordinator
-    - rid: 5696154661319082083
-      type: {class: 'OptionEntry`1[[RAGDOLLService/RagAgent, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
+    - rid: 1908282173691789317
+      type: {class: 'OptionEntry`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
       data:
         value:
-          rid: 5696154661319082079
+          rid: 1908282173691789313
         displayName: Actor
-    - rid: 5696154661319082084
-      type: {class: 'OptionEntry`1[[RAGDOLLService/RagAgent, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
+    - rid: 1908282173691789318
+      type: {class: 'OptionEntry`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
       data:
         value:
-          rid: 5696154661319082080
+          rid: 1908282173691789314
         displayName: AD-Summary

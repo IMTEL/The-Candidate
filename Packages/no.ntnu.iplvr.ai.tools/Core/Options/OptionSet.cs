@@ -102,6 +102,7 @@ public class OptionSet
         }
         return merged;
     }
+
     /// <summary>
     /// Removes a option from the set
     /// </summary>
@@ -131,9 +132,10 @@ public class OptionSet
     public bool ContainsOption<T>(T option, out T replicate) where T : OptionBase
     {
         replicate = null;
+        if (option == null) return false;
         if (optionBases.Contains(option))
         {
-            replicate = optionBases.First(value => value.Equals(option)) as T;
+            replicate = optionBases.First(value => value != null && value.Equals(option)) as T;
         }
         return replicate != null;
     }

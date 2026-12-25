@@ -158,11 +158,79 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 1908282173691789410
+      type: {class: 'PickOption`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
+      data:
+        name: Agents
+        value:
+          rid: 1908282173691789411
+        options:
+        - rid: 1908282173691789412
+        - rid: 1908282173691789411
+        - rid: 1908282173691789413
+    - rid: 1908282173691789411
+      type: {class: 'OptionEntry`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
+      data:
+        value:
+          rid: 1908282173691789414
+        displayName: Actor
+    - rid: 1908282173691789412
+      type: {class: 'OptionEntry`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
+      data:
+        value:
+          rid: 1908282173691789415
+        displayName: Coordinator
+    - rid: 1908282173691789413
+      type: {class: 'OptionEntry`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
+      data:
+        value:
+          rid: 1908282173691789416
+        displayName: AD-Summary
+    - rid: 1908282173691789414
+      type: {class: RAGDOLLService/RagAgent, ns: , asm: Assembly}
+      data:
+        id: 6a997572550ef6deab1c149d
+        name: Actor
+    - rid: 1908282173691789415
+      type: {class: RAGDOLLService/RagAgent, ns: , asm: Assembly}
+      data:
+        id: 6a997572550ef6deab1c149d
+        name: Coordinator
+    - rid: 1908282173691789416
+      type: {class: RAGDOLLService/RagAgent, ns: , asm: Assembly}
+      data:
+        id: 6a997572550ef6deab1c149d
+        name: AD-Summary
+    - rid: 1908282173691789417
+      type: {class: ESpeakVoiceContainer, ns: , asm: Assembly}
+      data:
+        name: Alma
+        jsonFile: {fileID: 4900000, guid: 659b31799eb99a97ea263942c21bc666, type: 3}
+        modelAsset: {fileID: 5022602860645237092, guid: 571d6d52d0d81f04b834f1bc9c8a8a7b, type: 3}
+    - rid: 1908282173691789418
+      type: {class: ESpeakVoiceContainer, ns: , asm: Assembly}
+      data:
+        name: no_NO-talesyntese-medium.onnx
+        jsonFile: {fileID: 4900000, guid: 659b31799eb99a97ea263942c21bc666, type: 3}
+        modelAsset: {fileID: 5022602860645237092, guid: be1e8ff26d600ef60b8db8bcbcb1c47b, type: 3}
+    - rid: 1908282173691789419
+      type: {class: ESpeakVoiceContainer, ns: , asm: Assembly}
+      data:
+        name: Eva
+        jsonFile: {fileID: 4900000, guid: 659b31799eb99a97ea263942c21bc666, type: 3}
+        modelAsset: {fileID: 5022602860645237092, guid: 6c7a709d0be4b264ebb6723ed67f7692, type: 3}
+    - rid: 1908282173691789420
+      type: {class: ESpeakVoiceContainer, ns: , asm: Assembly}
+      data:
+        name: Lisa
+        jsonFile: {fileID: 4900000, guid: 659b31799eb99a97ea263942c21bc666, type: 3}
+        modelAsset: {fileID: 5022602860645237092, guid: 7845a07c7f2218f45a8a8edbf6d1d02b, type: 3}
     - rid: 5696154521004933645
-      type: {class: OptionSet, ns: , asm: Assembly-CSharp}
+      type: {class: OptionSet, ns: , asm: Assembly}
       data:
         optionBases:
         - rid: 5696154521004933646
+        - rid: 1908282173691789410
     - rid: 5696154521004933646
       type: {class: 'PickOption`1[[System.String, mscorlib]]', ns: , asm: Assembly-CSharp}
       data:
@@ -262,7 +330,7 @@ MonoBehaviour:
           rid: -2
         displayName: norallm/normistral-11b-thinking
     - rid: 5696154632941469780
-      type: {class: OptionSet, ns: , asm: Assembly-CSharp}
+      type: {class: OptionSet, ns: , asm: Assembly}
       data:
         optionBases:
         - rid: 5696154632941469781
@@ -301,30 +369,6 @@ MonoBehaviour:
         value:
           rid: 5696154632941469789
         displayName: Lisa
-    - rid: 5696154632941469786
-      type: {class: ESpeakVoiceContainer, ns: , asm: Assembly-CSharp}
-      data:
-        name: Alma
-        jsonFile: {fileID: 4900000, guid: 659b31799eb99a97ea263942c21bc666, type: 3}
-        modelAsset: {fileID: 5022602860645237092, guid: 571d6d52d0d81f04b834f1bc9c8a8a7b, type: 3}
-    - rid: 5696154632941469787
-      type: {class: ESpeakVoiceContainer, ns: , asm: Assembly-CSharp}
-      data:
-        name: no_NO-talesyntese-medium.onnx
-        jsonFile: {fileID: 4900000, guid: 659b31799eb99a97ea263942c21bc666, type: 3}
-        modelAsset: {fileID: 5022602860645237092, guid: be1e8ff26d600ef60b8db8bcbcb1c47b, type: 3}
-    - rid: 5696154632941469788
-      type: {class: ESpeakVoiceContainer, ns: , asm: Assembly-CSharp}
-      data:
-        name: Eva
-        jsonFile: {fileID: 4900000, guid: 659b31799eb99a97ea263942c21bc666, type: 3}
-        modelAsset: {fileID: 5022602860645237092, guid: 6c7a709d0be4b264ebb6723ed67f7692, type: 3}
-    - rid: 5696154632941469789
-      type: {class: ESpeakVoiceContainer, ns: , asm: Assembly-CSharp}
-      data:
-        name: Lisa
-        jsonFile: {fileID: 4900000, guid: 659b31799eb99a97ea263942c21bc666, type: 3}
-        modelAsset: {fileID: 5022602860645237092, guid: 7845a07c7f2218f45a8a8edbf6d1d02b, type: 3}
 --- !u!114 &1099828547312552811
 MonoBehaviour:
   m_ObjectHideFlags: 0

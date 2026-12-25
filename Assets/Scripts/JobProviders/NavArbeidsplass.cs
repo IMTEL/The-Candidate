@@ -1,11 +1,11 @@
 
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
 public class NavArbeidsPlass : IJobSelectionService
@@ -16,7 +16,7 @@ public class NavArbeidsPlass : IJobSelectionService
     string nextpage;
     private bool fetchingDone = false;
 
-    ConcurrentBag<JobContainer> cache = new();
+    readonly List<JobContainer> cache = new();
     HashSet<string> JobUUID = new();
 
     SemaphoreSlim threadpools = new(10);
@@ -40,32 +40,40 @@ public class NavArbeidsPlass : IJobSelectionService
     {
         await setAccesstoken;
         if (!fetchingDone && page * amount > cache.Count)
-        {   
+        {
             await requestLocker.WaitAsync();
-            HttpResponseMessage response = await httpClient.GetAsync("v1/feed" + (nextpage != null ? "/" + nextpage : ""));
-            if (response.StatusCode == System.Net.HttpStatusCode.OK)
+            try
             {
-                JObject json = JObject.Parse(await response.Content.ReadAsStringAsync());
-                nextpage = json["next_id"].ToString();
-                if (nextpage == "")
+                HttpResponseMessage response = await httpClient.GetAsync("v1/feed" + (nextpage != null ? "/" + nextpage : ""));
+                if (response.StatusCode == System.Net.HttpStatusCode.OK)
                 {
-                    fetchingDone = true;
-                }
-                List<JToken> ads = json["items"].Children().ToList();
-                List<Task> tasks = new();
-                foreach (JToken ad in ads)
-                {
-                    //This should be multithreaded... It is taking way to long
-                    string uuid = ad["id"].ToString();
-                    if (!JobUUID.Contains(uuid))
+                    JObject json = JObject.Parse(await response.Content.ReadAsStringAsync());
+                    nextpage = json["next_id"].ToString();
+                    if (nextpage == "")
                     {
-                        JobUUID.Add(uuid);
-                        tasks.Add(FetchAdData(uuid));
+                        fetchingDone = true;
+                    }
+                    List<JToken> ads = json["items"].Children().ToList();
+                    List<Task<JobContainer>> tasks = new();
+                    foreach (JToken ad in ads)
+                    {
+                        //This should be multithreaded... It is taking way to long
+                        string uuid = ad["id"].ToString();
+                        if (!JobUUID.Contains(uuid))
+                        {
+                            JobUUID.Add(uuid);
+                            tasks.Add(FetchAdData(uuid));
+                        }
+                    }
+                    JobContainer[] jobs = await Task.WhenAll(tasks.ToArray());
+                    foreach (JobContainer job in jobs.Where(job => job != null))
+                    {
+                        cache.Add(job);
                     }
                 }
-                await Task.WhenAll(tasks.ToArray());
             }
-            requestLocker.Release();
+            finally { requestLocker.Release(); }
+
         }
 
         bool hasNextPage = false;
@@ -82,21 +90,34 @@ public class NavArbeidsPlass : IJobSelectionService
         return (cache.ToList().GetRange(startIndex, endIndex - startIndex), hasNextPage);
     }
 
-    private async Task FetchAdData(string id)
+    private async Task<JobContainer> FetchAdData(string id)
     {
         await threadpools.WaitAsync();
-        HttpResponseMessage jobresponse = await httpClient.GetAsync("v1/feedentry/" + id);
-        threadpools.Release();
-        if (jobresponse.StatusCode == System.Net.HttpStatusCode.OK)
+        try
         {
-            JObject Jjob = JObject.Parse(await jobresponse.Content.ReadAsStringAsync());
-            JToken AdContent = Jjob["ad_content"];
-            if (AdContent != null)
+            HttpResponseMessage jobresponse = await httpClient.GetAsync("v1/feedentry/" + id);
+            if (jobresponse.StatusCode == System.Net.HttpStatusCode.OK)
             {
-                string title = AdContent["jobtitle"].ToString() == "" ? AdContent["title"].ToString() : AdContent["jobtitle"].ToString();
-                Environment.Job job = new(title, AdContent["description"].ToString());
-                cache.Add(new(job, null));
+                JObject Jjob = JObject.Parse(await jobresponse.Content.ReadAsStringAsync());
+                JToken AdContent = Jjob["ad_content"];
+                if (AdContent != null)
+                {
+                    string title = AdContent["jobtitle"].ToString() == "" ? AdContent["title"].ToString() : AdContent["jobtitle"].ToString();
+                    Environment.Job job = new(title, AdContent["description"].ToString());
+                    return new(job, null);
+                }
             }
+            return null;
+        }
+        catch (JsonReaderException)
+        {
+            //If the json is invalid, we are just gonna ignore it
+            return null;
+        }
+        finally
+        {
+            threadpools.Release();
+
         }
     }
 

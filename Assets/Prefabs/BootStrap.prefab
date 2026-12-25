@@ -120,16 +120,103 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1908282173691789423
+      type: {class: 'PickOption`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
+      data:
+        name: Agents
+        value:
+          rid: 1908282173691789424
+        options:
+        - rid: 1908282173691789425
+        - rid: 1908282173691789426
+        - rid: 1908282173691789424
+    - rid: 1908282173691789424
+      type: {class: 'OptionEntry`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
+      data:
+        value:
+          rid: 1908282173691789427
+        displayName: AD-Summary
+    - rid: 1908282173691789425
+      type: {class: 'OptionEntry`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
+      data:
+        value:
+          rid: 1908282173691789428
+        displayName: Coordinator
+    - rid: 1908282173691789426
+      type: {class: 'OptionEntry`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
+      data:
+        value:
+          rid: 1908282173691789429
+        displayName: Actor
+    - rid: 1908282173691789427
+      type: {class: RAGDOLLService/RagAgent, ns: , asm: Assembly}
+      data:
+        id: 6a997572550ef6deab1c149d
+        name: AD-Summary
+    - rid: 1908282173691789428
+      type: {class: RAGDOLLService/RagAgent, ns: , asm: Assembly}
+      data:
+        id: 6a997572550ef6deab1c149d
+        name: Coordinator
+    - rid: 1908282173691789429
+      type: {class: RAGDOLLService/RagAgent, ns: , asm: Assembly}
+      data:
+        id: 6a997572550ef6deab1c149d
+        name: Actor
+    - rid: 1908282173691789430
+      type: {class: String, ns: System, asm: mscorlib}
+      data: 
+    - rid: 1908282173691789431
+      type: {class: String, ns: System, asm: mscorlib}
+      data: 
+    - rid: 1908282173691789432
+      type: {class: String, ns: System, asm: mscorlib}
+      data: 
+    - rid: 1908282173691789433
+      type: {class: String, ns: System, asm: mscorlib}
+      data: 
+    - rid: 1908282173691789434
+      type: {class: String, ns: System, asm: mscorlib}
+      data: 
+    - rid: 1908282173691789435
+      type: {class: String, ns: System, asm: mscorlib}
+      data: 
+    - rid: 1908282173691789436
+      type: {class: String, ns: System, asm: mscorlib}
+      data: 
+    - rid: 1908282173691789437
+      type: {class: String, ns: System, asm: mscorlib}
+      data: 
+    - rid: 1908282173691789438
+      type: {class: String, ns: System, asm: mscorlib}
+      data: 
+    - rid: 1908282173691789439
+      type: {class: String, ns: System, asm: mscorlib}
+      data: 
+    - rid: 1908282173691789440
+      type: {class: String, ns: System, asm: mscorlib}
+      data: 
+    - rid: 1908282173691789441
+      type: {class: String, ns: System, asm: mscorlib}
+      data: 
+    - rid: 1908282173691789442
+      type: {class: String, ns: System, asm: mscorlib}
+      data: 
+    - rid: 1908282173691789443
+      type: {class: String, ns: System, asm: mscorlib}
+      data: 
     - rid: 2124118461391568896
-      type: {class: OptionSet, ns: , asm: Assembly-CSharp}
+      type: {class: OptionSet, ns: , asm: Assembly}
       data:
         optionBases: []
     - rid: 2124118461391568897
-      type: {class: OptionSet, ns: , asm: Assembly-CSharp}
+      type: {class: OptionSet, ns: , asm: Assembly}
       data:
         optionBases: []
     - rid: 5696154525463216215
-      type: {class: OptionSet, ns: , asm: Assembly-CSharp}
+      type: {class: OptionSet, ns: , asm: Assembly}
       data:
         optionBases:
         - rid: 5696154525463216216
@@ -180,10 +267,11 @@ MonoBehaviour:
         id: 6a997572550ef6deab1c149d
         name: AD-Summary
     - rid: 5696154546306023424
-      type: {class: OptionSet, ns: , asm: Assembly-CSharp}
+      type: {class: OptionSet, ns: , asm: Assembly}
       data:
         optionBases:
         - rid: 5696154546306023425
+        - rid: 1908282173691789423
     - rid: 5696154546306023425
       type: {class: 'PickOption`1[[RAGDOLLService/RagAgent, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
       data:
@@ -332,48 +420,6 @@ MonoBehaviour:
         value:
           rid: 5696154546306023712
         displayName: norallm/normistral-11b-thinking
-    - rid: 5696154546306023699
-      type: {class: String, ns: System, asm: mscorlib}
-      data: 
-    - rid: 5696154546306023700
-      type: {class: String, ns: System, asm: mscorlib}
-      data: 
-    - rid: 5696154546306023701
-      type: {class: String, ns: System, asm: mscorlib}
-      data: 
-    - rid: 5696154546306023702
-      type: {class: String, ns: System, asm: mscorlib}
-      data: 
-    - rid: 5696154546306023703
-      type: {class: String, ns: System, asm: mscorlib}
-      data: 
-    - rid: 5696154546306023704
-      type: {class: String, ns: System, asm: mscorlib}
-      data: 
-    - rid: 5696154546306023705
-      type: {class: String, ns: System, asm: mscorlib}
-      data: 
-    - rid: 5696154546306023706
-      type: {class: String, ns: System, asm: mscorlib}
-      data: 
-    - rid: 5696154546306023707
-      type: {class: String, ns: System, asm: mscorlib}
-      data: 
-    - rid: 5696154546306023708
-      type: {class: String, ns: System, asm: mscorlib}
-      data: 
-    - rid: 5696154546306023709
-      type: {class: String, ns: System, asm: mscorlib}
-      data: 
-    - rid: 5696154546306023710
-      type: {class: String, ns: System, asm: mscorlib}
-      data: 
-    - rid: 5696154546306023711
-      type: {class: String, ns: System, asm: mscorlib}
-      data: 
-    - rid: 5696154546306023712
-      type: {class: String, ns: System, asm: mscorlib}
-      data: 
     - rid: 5696154546306023713
       type: {class: FloatBoundOption, ns: , asm: Assembly-CSharp}
       data:
