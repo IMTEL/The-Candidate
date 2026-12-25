@@ -156,11 +156,57 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1908282173691789319
+      type: {class: 'PickOption`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
+      data:
+        name: Agents
+        value:
+          rid: 1908282173691789320
+        options:
+        - rid: 1908282173691789321
+        - rid: 1908282173691789320
+        - rid: 1908282173691789322
+    - rid: 1908282173691789320
+      type: {class: 'OptionEntry`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
+      data:
+        value:
+          rid: 1908282173691789323
+        displayName: Actor
+    - rid: 1908282173691789321
+      type: {class: 'OptionEntry`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
+      data:
+        value:
+          rid: 1908282173691789324
+        displayName: Coordinator
+    - rid: 1908282173691789322
+      type: {class: 'OptionEntry`1[[RAGDOLLService/RagAgent, Assembly]]', ns: , asm: Assembly}
+      data:
+        value:
+          rid: 1908282173691789325
+        displayName: AD-Summary
+    - rid: 1908282173691789323
+      type: {class: RAGDOLLService/RagAgent, ns: , asm: Assembly}
+      data:
+        id: 6a997572550ef6deab1c149d
+        name: Actor
+    - rid: 1908282173691789324
+      type: {class: RAGDOLLService/RagAgent, ns: , asm: Assembly}
+      data:
+        id: 6a997572550ef6deab1c149d
+        name: Coordinator
+    - rid: 1908282173691789325
+      type: {class: RAGDOLLService/RagAgent, ns: , asm: Assembly}
+      data:
+        id: 6a997572550ef6deab1c149d
+        name: AD-Summary
     - rid: 5696154521004933625
-      type: {class: OptionSet, ns: , asm: Assembly-CSharp}
+      type: {class: OptionSet, ns: , asm: Assembly}
       data:
         optionBases:
         - rid: 5696154546600673373
+        - rid: 1908282173691789319
     - rid: 5696154546600673373
       type: {class: 'PickOption`1[[RAGDOLLService/RagAgent, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
       data:
@@ -205,7 +251,7 @@ MonoBehaviour:
         id: 6a997572550ef6deab1c149d
         name: AD-Summary
     - rid: 5696154632941469777
-      type: {class: OptionSet, ns: , asm: Assembly-CSharp}
+      type: {class: OptionSet, ns: , asm: Assembly}
       data:
         optionBases: []
 --- !u!114 &3652275484217935633

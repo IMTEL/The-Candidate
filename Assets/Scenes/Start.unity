@@ -163,6 +163,18 @@ PrefabInstance:
       propertyPath: flashAttention
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4933886090470110236, guid: d51317ddfd0a0eb46b22c7eab0e24d1f, type: 3}
+      propertyPath: AdSummerazation.name
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4933886090470110236, guid: d51317ddfd0a0eb46b22c7eab0e24d1f, type: 3}
+      propertyPath: Cordinator.LLMServiceProvider
+      value: 
+      objectReference: {fileID: 11400000, guid: 4512622d4b06a4661a4802bc99e6ace7, type: 2}
+    - target: {fileID: 4933886090470110236, guid: d51317ddfd0a0eb46b22c7eab0e24d1f, type: 3}
+      propertyPath: AdSummerazation.LLMServiceProvider
+      value: 
+      objectReference: {fileID: 11400000, guid: 4512622d4b06a4661a4802bc99e6ace7, type: 2}
     - target: {fileID: 6430455684545150473, guid: d51317ddfd0a0eb46b22c7eab0e24d1f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.66226
